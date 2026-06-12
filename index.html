@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrofloresta Mágica com a Moranguinho</title>
+    <style>
+        /* --- VARIÁVEIS DE CORES DO MUNDO DA MORANGUINHO --- */
+        :root {
+            --strawberry-pink: #ff4d6d;
+            --strawberry-red: #ff0a54;
+            --leaf-green: #38b000;
+            --sprout-green: #70e000;
+            --wood-brown: #6c584c;
+            --sky-blue: #e0f2fe;
+            --cream-white: #fff0f3;
+        }
+
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream-white);
+            /* Padrão sutil de bolinhas que lembra as sementes do morango */
+            background-image: radial-gradient(var(--strawberry-pink) 0.7px, transparent 0.7px), 
+                              radial-gradient(var(--strawberry-pink) 0.7px, var(--cream-white) 0.7px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: var(--wood-brown);
+            overflow-x: hidden;
+        }
+
+        /* --- TOPO / CABEÇALHO LÚDICO --- */
+        header {
+            background: linear-gradient(135deg, var(--strawberry-pink), var(--strawberry-red));
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 8px dashed var(--leaf-green);
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-image: radial-gradient(circle at 10px -5px, transparent 12px, var(--leaf-green) 13px);
+            background-size: 20px 20px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 3.5rem;
+            text-shadow: 4px 4px 0px var(--leaf-green), 6px 6px 0px rgba(0,0,0,0.15);
+            margin-bottom: 15px;
+            animation: bounce Title 3s ease-in-out infinite alternate;
+        }
+
+        header p {
+            color: var(--sky-blue);
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 0px var(--wood-brown);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        /* --- SEÇÕES EM FORMATO DE CARDS ESTILIZADOS --- */
+        .section-card {
+            background-color: white;
+            border: 4px solid var(--strawberry-pink);
+            border-radius: 40px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 12px 0px var(--wood-brown);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (min-width: 768px) {
+            .section-card {
+                flex-direction: row;
+                text-align: left;
+            }
+            .section-card:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+        }
+
+        /* --- ILUSTRAÇÕES VIRTUAIS DOS PERSONAGENS --- */
+        .character-container {
+            flex: 0 0 260px;
+            height: 260px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #ffe5ec 40%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* Representações vetoriais estilizadas simulando os personagens clássicos */
+        .avatar-moranguinho {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 50% 30%, #fff0f3, #ffd1dc);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            animation: floatCharacter 3s ease-in-out infinite alternate;
+        }
+
+        /* Chapéu de Morango icônico em CSS */
+        .avatar-moranguinho::before {
+            content: '🍓';
+            font-size: 7rem;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.2));
+        }
+
+        /* Detalhes de interação nas animações */
+        .avatar-laranjinha {
+            width: 180px;
+            height: 180px;
+            background: #ffb703;
+            border-radius: 50%;
+            position: relative;
+            animation: spinCharacter 4s ease-in-out infinite alternate;
+        }
+        .avatar-laranjinha::before {
+            content: '🍊';
+            font-size: 6.5rem;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .avatar-amorinha {
+            width: 180px;
+            height: 180px;
+            background: #7209b7;
+            border-radius: 50%;
+            position: relative;
+            animation: bounceCharacter 2.5s ease-in-out infinite alternate;
+        }
+        .avatar-amorinha::before {
+            content: '🫐';
+            font-size: 6.5rem;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Elementos da natureza orbitando os personagens */
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            animation: orbit 3s infinite linear;
+            opacity: 0.8;
+        }
+
+        /* --- CONTEÚDO TEXTUAL --- */
+        .content-box {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .content-box h2 {
+            color: var(--strawberry-red);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-box p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #4a3e3d;
+        }
+
+        /* --- DECORAÇÕES EXTRAS --- */
+        .highlight-bar {
+            width: 80px;
+            height: 6px;
+            background-color: var(--sprout-green);
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+
+        /* --- ANIMAÇÕES KEYFRAMES --- */
+        @keyframes bounceTitle {
+            0% { transform: translateY(0) rotate(-1deg); }
+            100% { transform: translateY(-5px) rotate(1deg); }
+        }
+
+        @keyframes floatCharacter {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-15px) scale(1.03); }
+        }
+
+        @keyframes spinCharacter {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        @keyframes bounceCharacter {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(0.95) translateY(10px); }
+        }
+
+        /* --- RODAPÉ SUCULENTO --- */
+        footer {
+            background-color: var(--wood-brown);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 8px solid var(--strawberry-pink);
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            color: var(--sprout-green);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>O Pomar Sustentável da Moranguinho</h1>
+        <p>Agro Forte, Futuro Sustentável: O Equilíbrio Perfeito entre Produção Alimentar e o Meio Ambiente 🍓🌳</p>
+    </header>
+
+    <div class="main-container">
+
+        <section class="section-card">
+            <div class="character-container">
+                <div class="floating-element" style="top: 10px; left: 10px;">🌱</div>
+                <div class="floating-element" style="bottom: 10px; right: 10px;">🦋</div>
+                <div class="avatar-moranguinho"></div>
+            </div>
+            <div class="content-box">
+                <h2>O que é Agrofloresta? <span>🍓</span></h2>
+                <div class="highlight-bar"></div>
+                <p>No mundinho da Moranguinho (*Strawberry Shortcake*), cada plantação tem o seu segredo. A <strong>Agrofloresta</strong> é exatamente isso: uma forma inteligente e mágica de plantar onde árvores frutíferas, plantas nativas e alimentos crescem juntos em perfeita harmonia. Em vez de limpar a floresta, nós plantamos fazendo parte dela!</p>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="character-container">
+                <div class="floating-element" style="top: 20px; right: 20px;">☀️</div>
+                <div class="floating-element" style="bottom: 20px; left: 20px;">🌳</div>
+                <div class="avatar-laranjinha"></div>
+            </div>
+            <div class="content-box">
+                <h2>Agro Forte: Alta Produtividade <span>🍊</span></h2>
+                <div class="highlight-bar"></div>
+                <p>A Laranjinha sabe que para manter as macieiras e laranjais cheios, a produção precisa ser forte e constante. Na agrofloresta, o solo fica naturalmente rico em nutrientes graças às folhas caídas das árvores maiores, dispensando produtos químicos. Isso garante frutas muito mais doces, fortes e prontas para o mercado de forma abundante.</p>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="character-container">
+                <div class="floating-element" style="top: 10px; left: 30px;">🐝</div>
+                <div class="floating-element" style="bottom: 30px; right: 20px;">💧</div>
+                <div class="avatar-amorinha"></div>
+            </div>
+            <div class="content-box">
+                <h2>Equilíbrio e Futuro Sustentável <span>🫐</span></h2>
+                <div class="highlight-bar"></div>
+                <p>A Amorinha adora estudar a natureza e descobriu que as agroflorestas protegem a água, trazem os pássaros e abelhas de volta e ajudam a refrescar o planeta! Esse equilíbrio garante que as futuras gerações continuem tendo terras férteis e florestas vivas para colher. É a nossa receita para um amanhã saudável e doce.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Cultivando ideias doces para um planeta mais verde e produtivo.</p>
+        <div class="footer-logo">🍓 Agrofloresta & Moranguinho © 2026 🌳</div>
+    </footer>
+
+</body>
+</html>
